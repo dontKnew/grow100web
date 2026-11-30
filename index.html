@@ -1,2 +1,1229 @@
-<h1>Hello World</h1>
-<h2>Hello World2</h2>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grow100 — Fast, Transparent Loans in India | Dwarka, New Delhi</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean financial icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            yellow: '#FACC15',
+                            yellowHover: '#EAB308',
+                            yellowLight: '#FEF9C3',
+                            charcoal: '#1F2937',
+                            deepDark: '#111827',
+                            slateDark: '#374151',
+                            whatsapp: '#25D366',
+                            whatsappDark: '#1EBE5D',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(31, 41, 55, 0.08)',
+                        'yellow-glow': '0 10px 30px -5px rgba(250, 204, 21, 0.45)',
+                        'whatsapp-glow': '0 10px 25px -5px rgba(37, 211, 102, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Range Slider Styling matching Grow100 Brand Colors */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: #E2E8F0;
+            border-radius: 9999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #FACC15;
+            border: 3px solid #1F2937;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.28);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #FACC15;
+            border: 3px solid #1F2937;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        @keyframes floatPulse {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        .float-subtle {
+            animation: floatPulse 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-brand-charcoal font-sans antialiased selection:bg-brand-yellow selection:text-brand-charcoal overflow-x-hidden">
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toast-notification" class="fixed top-24 right-4 sm:right-6 z-50 transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-brand-deepDark text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center space-x-3 max-w-sm">
+            <div class="w-8 h-8 rounded-full bg-brand-yellow text-brand-charcoal flex items-center justify-center flex-shrink-0 font-bold">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <p id="toast-title" class="text-sm font-bold text-white">Updated</p>
+                <p id="toast-message" class="text-xs text-slate-300 mt-0.5">Action completed successfully.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Sticky Action Buttons (Bottom Right) -->
+    <div class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end space-y-3">
+        <!-- Direct Call Floating Button -->
+        <a href="tel:+917078240271" aria-label="Call Grow100 at +91 7078240271" class="group flex items-center bg-brand-charcoal hover:bg-brand-deepDark text-white pl-4 pr-3.5 py-3 rounded-full shadow-xl border-2 border-brand-yellow transition-all duration-200 hover:scale-105">
+            <span class="hidden sm:inline-block text-xs font-bold tracking-wide mr-2.5 text-brand-yellow">Call Now</span>
+            <span class="w-8 h-8 rounded-full bg-brand-yellow text-brand-charcoal flex items-center justify-center">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                </svg>
+            </span>
+        </a>
+
+        <!-- Direct WhatsApp Floating Button -->
+        <a href="https://wa.me/917078240271?text=Hello%20Grow100%2C%20I%20am%20interested%20in%20a%20loan." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp with Grow100" class="float-subtle flex items-center bg-brand-whatsapp hover:bg-brand-whatsappDark text-white pl-4 pr-3.5 py-3 rounded-full shadow-whatsapp-glow transition-all duration-200 hover:scale-105">
+            <span class="text-xs sm:text-sm font-extrabold tracking-wide mr-2.5">WhatsApp Us</span>
+            <span class="w-9 h-9 rounded-full bg-white text-brand-whatsapp flex items-center justify-center shadow-sm">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2c-.151.512.333.991.844.835l3.112-.95A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+                </svg>
+            </span>
+        </a>
+    </div>
+
+    <!-- Top Quick Contact Strip -->
+    <div class="bg-brand-deepDark text-slate-300 text-xs py-2 border-b border-slate-800 hidden sm:block">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            <div class="flex items-center space-x-5">
+                <span class="flex items-center">
+                    <i class="fa-solid fa-location-dot text-brand-yellow mr-1.5"></i>
+                    Bagdola, Dwarka Sector 8, New Delhi
+                </span>
+                <a href="mailto:grow100@gmail.com" class="hover:text-brand-yellow transition flex items-center">
+                    <i class="fa-solid fa-envelope text-brand-yellow mr-1.5"></i>
+                    grow100@gmail.com
+                </a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="text-slate-400">Mon – Sat: 10:00 AM – 7:00 PM</span>
+                <a href="tel:+917078240271" class="font-bold text-brand-yellow hover:underline">
+                    <i class="fa-solid fa-phone mr-1"></i> +91 7078240271
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1) STICKY GLASSMORPHIC NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Grow100 Custom Inline SVG Logo -->
+                <a href="#" class="flex items-center space-x-3 group focus:outline-none" aria-label="Grow100 Home">
+                    <svg class="w-11 h-11 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Yellow Circular Ring with Gap for Breaking Arrow -->
+                        <path d="M 86 24 A 48 48 0 1 0 105 56" stroke="#FACC15" stroke-width="5.5" stroke-linecap="round"/>
+                        
+                        <!-- Four Ascending Dark Charcoal Bar-Chart Steps -->
+                        <polygon points="27,82 37,72 37,63 27,63" fill="#1F2937"/>
+                        <polygon points="41,72 51,83 51,53 41,53" fill="#1F2937"/>
+                        <polygon points="55,81 65,68 65,43 55,43" fill="#1F2937"/>
+                        <polygon points="69,63 79,50 79,33 69,33" fill="#1F2937"/>
+
+                        <!-- Climbing Figure 1 (Lower Left) -->
+                        <circle cx="40" cy="36" r="4.3" fill="#FACC15"/>
+                        <path d="M31 58 C31 53, 35 51, 36 47 C36 43, 41 41, 45 41 L51 37 L53 39 L46 45 L46 51 L52 56 L50 58 L43 53 L39 50 L36 55 L34 60 Z" fill="#1F2937"/>
+
+                        <!-- Climbing Figure 2 (Upper Right) -->
+                        <circle cx="62" cy="18" r="4.3" fill="#FACC15"/>
+                        <path d="M53 40 C53 35, 57 33, 58 29 C58 25, 63 23, 67 23 L73 19 L75 21 L68 27 L68 33 L74 38 L72 40 L65 35 L61 32 L58 37 L56 42 Z" fill="#1F2937"/>
+
+                        <!-- Upward Yellow Zig-Zag Arrow Breaking Out Top Right -->
+                        <path d="M 22 95 L 40 75 L 54 91 L 98 31" stroke="#FACC15" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polygon points="107,19 87,27 102,39" fill="#FACC15"/>
+                    </svg>
+                    <div class="leading-none select-none">
+                        <div class="text-2xl tracking-tight">
+                            <span class="font-extrabold text-brand-charcoal">Grow</span><span class="font-semibold text-amber-500">100</span>
+                        </div>
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mt-0.5">Financial Services</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-7">
+                    <a href="#loan-products" class="text-sm font-semibold text-slate-600 hover:text-brand-charcoal transition">Loan Products</a>
+                    <a href="#emi-calculator" class="text-sm font-semibold text-slate-600 hover:text-brand-charcoal transition">EMI Calculator</a>
+                    <a href="#why-grow100" class="text-sm font-semibold text-slate-600 hover:text-brand-charcoal transition">Why Grow100</a>
+                    <a href="#apply-now" class="text-sm font-semibold text-slate-600 hover:text-brand-charcoal transition">Apply Now</a>
+                </nav>
+
+                <!-- Direct Action Buttons: Call Now & WhatsApp -->
+                <div class="hidden md:flex items-center space-x-3">
+                    <a href="tel:+917078240271" class="px-4 py-2.5 rounded-xl border-2 border-brand-charcoal text-brand-charcoal hover:bg-brand-charcoal hover:text-white font-bold text-xs sm:text-sm transition flex items-center space-x-2">
+                        <i class="fa-solid fa-phone text-amber-500"></i>
+                        <span>Call Now</span>
+                    </a>
+                    <a href="https://wa.me/917078240271?text=Hello%20Grow100%2C%20I%20would%20like%20to%20inquire%20about%20a%20loan." target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center space-x-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-brand-charcoal hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#loan-products" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-charcoal hover:bg-slate-50">Loan Products</a>
+            <a href="#emi-calculator" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-charcoal hover:bg-slate-50">EMI Calculator</a>
+            <a href="#why-grow100" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-charcoal hover:bg-slate-50">Why Grow100</a>
+            <a href="#apply-now" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-charcoal hover:bg-slate-50">Apply Now</a>
+            <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-3">
+                <a href="tel:+917078240271" class="text-center py-3 rounded-xl border-2 border-brand-charcoal text-brand-charcoal font-bold text-sm">
+                    <i class="fa-solid fa-phone mr-1.5"></i> Call Now
+                </a>
+                <a href="https://wa.me/917078240271?text=Hello%20Grow100%2C%20I%20am%20interested%20in%20a%20loan." target="_blank" rel="noopener noreferrer" class="text-center py-3 rounded-xl bg-brand-whatsapp text-white font-bold text-sm">
+                    <i class="fa-brands fa-whatsapp mr-1.5"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2) HERO SECTION -->
+    <section class="relative overflow-hidden bg-white pt-10 pb-16 lg:pt-16 lg:pb-24">
+        <!-- Decorative Warm Yellow & Slate Accents -->
+        <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/4 w-96 h-96 bg-brand-yellow/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-96 h-96 bg-slate-200/60 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Compelling Headline & Direct Action CTAs -->
+                <div class="lg:col-span-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-amber-50 border border-brand-yellow px-3.5 py-1.5 rounded-full mb-6">
+                        <span class="w-2 h-2 rounded-full bg-brand-yellowHover animate-ping"></span>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-charcoal">Trusted Loan Advisory • Dwarka, New Delhi</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-brand-charcoal tracking-tight leading-[1.12] mb-6">
+                        Fast, Transparent Loans to Grow Your Dreams <span class="relative inline-block">
+                            <span class="relative z-10">100%</span>
+                            <span class="absolute bottom-1.5 left-0 w-full h-3.5 bg-brand-yellow -z-0 rounded-sm"></span>
+                        </span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Get quick loan approvals from 50+ leading Banks & NBFCs in Delhi NCR. Minimal documentation, lowest interest rates starting at <strong class="text-brand-charcoal">8.50% p.a.</strong>, and personalized doorstep guidance from <strong class="text-brand-charcoal">Grow100</strong>.
+                    </p>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                        <a href="https://wa.me/917078240271?text=Hello%20Grow100%2C%20I%20want%20to%20apply%20for%20a%20loan.%20Please%20guide%20me." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-extrabold text-base shadow-whatsapp-glow hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center space-x-2.5">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Apply on WhatsApp</span>
+                        </a>
+                        <a href="tel:+917078240271" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-brand-yellow hover:bg-brand-yellowHover text-brand-charcoal font-extrabold text-base shadow-yellow-glow hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-phone-volume"></i>
+                            <span>Call +91 7078240271</span>
+                        </a>
+                    </div>
+
+                    <div class="mt-4 flex justify-center lg:justify-start">
+                        <a href="#emi-calculator" class="inline-flex items-center text-sm font-bold text-brand-charcoal hover:text-amber-600 transition py-1">
+                            <i class="fa-solid fa-calculator mr-2 text-amber-500"></i>
+                            <span>Calculate Your Monthly EMI</span>
+                            <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                        </a>
+                    </div>
+
+                    <!-- Trust Badges Row -->
+                    <div class="mt-8 pt-6 border-t border-slate-100 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-left">
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-brand-charcoal">24 Hrs</p>
+                            <p class="text-xs text-slate-500 font-medium">Express Sanction</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-brand-charcoal">50+</p>
+                            <p class="text-xs text-slate-500 font-medium">Bank & NBFC Partners</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-brand-charcoal">₹5 Cr</p>
+                            <p class="text-xs text-slate-500 font-medium">Max Loan Funding</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Quick Loan Approval & Eligibility Card Preview -->
+                <div class="lg:col-span-6">
+                    <div class="bg-brand-deepDark text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-800 relative">
+                        <!-- Top Right Ribbon -->
+                        <div class="inline-flex items-center space-x-1.5 bg-brand-yellow text-brand-charcoal text-xs font-extrabold px-3.5 py-1.5 rounded-full mb-5">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>Instant Eligibility Snapshot</span>
+                        </div>
+
+                        <h2 class="text-2xl font-extrabold text-white mb-2">Why Borrowers Trust Grow100</h2>
+                        <p class="text-sm text-slate-400 mb-6">Compare top bank offers in one place with zero hidden fees.</p>
+
+                        <!-- 4 Key Loan Highlights Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                            <div class="bg-white/5 border border-white/10 p-4 rounded-2xl">
+                                <div class="w-10 h-10 rounded-xl bg-brand-yellow/20 text-brand-yellow flex items-center justify-center mb-3">
+                                    <i class="fa-solid fa-clock-rotate-left text-lg"></i>
+                                </div>
+                                <p class="text-xs text-slate-400 font-medium">Approval Speed</p>
+                                <p class="text-lg font-extrabold text-white mt-0.5">Within 24 Hours</p>
+                            </div>
+
+                            <div class="bg-white/5 border border-white/10 p-4 rounded-2xl">
+                                <div class="w-10 h-10 rounded-xl bg-brand-yellow/20 text-brand-yellow flex items-center justify-center mb-3">
+                                    <i class="fa-solid fa-percent text-lg"></i>
+                                </div>
+                                <p class="text-xs text-slate-400 font-medium">Interest Rates</p>
+                                <p class="text-lg font-extrabold text-brand-yellow mt-0.5">Starting 8.50% p.a.</p>
+                            </div>
+
+                            <div class="bg-white/5 border border-white/10 p-4 rounded-2xl">
+                                <div class="w-10 h-10 rounded-xl bg-brand-yellow/20 text-brand-yellow flex items-center justify-center mb-3">
+                                    <i class="fa-solid fa-indian-rupee-sign text-lg"></i>
+                                </div>
+                                <p class="text-xs text-slate-400 font-medium">Loan Ticket Size</p>
+                                <p class="text-lg font-extrabold text-white mt-0.5">₹50,000 to ₹5 Crore</p>
+                            </div>
+
+                            <div class="bg-white/5 border border-white/10 p-4 rounded-2xl">
+                                <div class="w-10 h-10 rounded-xl bg-brand-yellow/20 text-brand-yellow flex items-center justify-center mb-3">
+                                    <i class="fa-solid fa-file-shield text-lg"></i>
+                                </div>
+                                <p class="text-xs text-slate-400 font-medium">Transparency</p>
+                                <p class="text-lg font-extrabold text-white mt-0.5">Zero Hidden Charges</p>
+                            </div>
+                        </div>
+
+                        <!-- Quick Interactive Loan Type Selector inside Hero Card -->
+                        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4">
+                            <p class="text-xs font-semibold text-slate-300 mb-3">Need quick assistance? Select loan type & connect instantly:</p>
+                            <div class="flex flex-col sm:flex-row gap-2.5">
+                                <select id="hero-quick-loan" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-medium focus:outline-none focus:border-brand-yellow">
+                                    <option value="Personal Loan">Personal Loan (Instant)</option>
+                                    <option value="Business Loan">Business Loan (Unsecured/Secured)</option>
+                                    <option value="Home Loan">Home Loan (Low Interest)</option>
+                                    <option value="Loan Against Property">Loan Against Property (LAP)</option>
+                                    <option value="Car / Vehicle Loan">Car / Vehicle Loan</option>
+                                    <option value="Mudra / MSME Loan">Mudra / MSME Loan</option>
+                                </select>
+                                <button onclick="quickHeroWhatsApp()" class="px-5 py-2.5 rounded-xl bg-brand-yellow hover:bg-brand-yellowHover text-brand-charcoal font-extrabold text-sm whitespace-nowrap transition flex items-center justify-center space-x-2">
+                                    <span>Check Now</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3) LOAN SERVICES / PRODUCTS GRID (6 CARDS) -->
+    <section id="loan-products" class="py-20 lg:py-24 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-brand-charcoal bg-brand-yellow px-3.5 py-1.5 rounded-full">Tailored Financial Solutions</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-charcoal tracking-tight mt-4">
+                    Our Loan Products & Services
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg mt-3">
+                    Whether you are expanding your business, buying your dream home, or handling urgent personal expenses, Grow100 gets you the best offer.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                
+                <!-- Card 1: Personal Loan -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/90 shadow-sm hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-50 border border-brand-yellow flex items-center justify-center text-brand-charcoal text-2xl">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                            <span class="text-xs font-extrabold bg-slate-100 text-brand-charcoal px-3 py-1 rounded-full">From 10.49% p.a.</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-brand-charcoal mb-2">Personal Loan</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Instant unsecured funds for weddings, medical emergencies, home renovation, or travel with minimal paperwork.
+                        </p>
+                        <div class="bg-slate-50 rounded-2xl p-3.5 mb-6 space-y-1.5 text-xs font-semibold text-slate-700 border border-slate-100">
+                            <div class="flex justify-between"><span>Amount:</span><span class="text-brand-charcoal font-bold">₹50,000 – ₹40 Lakhs</span></div>
+                            <div class="flex justify-between"><span>Tenure:</span><span class="text-brand-charcoal font-bold">1 to 6 Years</span></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="selectLoanAndScroll('Personal Loan')" class="py-2.5 px-3 rounded-xl border-2 border-brand-charcoal text-brand-charcoal hover:bg-brand-charcoal hover:text-white font-bold text-xs transition">
+                            Fill Form
+                        </button>
+                        <a href="https://wa.me/917078240271?text=Hello%20Grow100%2C%20I%20want%20to%20apply%20for%20a%20Personal%20Loan." target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-xs transition flex items-center justify-center space-x-1.5">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Business Loan -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/90 shadow-sm hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-50 border border-brand-yellow flex items-center justify-center text-brand-charcoal text-2xl">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <span class="text-xs font-extrabold bg-slate-100 text-brand-charcoal px-3 py-1 rounded-full">From 11.50% p.a.</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-brand-charcoal mb-2">Business Loan</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Collateral-free & secured working capital to expand inventory, upgrade machinery, or boost cash flow.
+                        </p>
+                        <div class="bg-slate-50 rounded-2xl p-3.5 mb-6 space-y-1.5 text-xs font-semibold text-slate-700 border border-slate-100">
+                            <div class="flex justify-between"><span>Amount:</span><span class="text-brand-charcoal font-bold">₹1 Lakh – ₹2 Crore</span></div>
+                            <div class="flex justify-between"><span>Tenure:</span><span class="text-brand-charcoal font-bold">1 to 5 Years</span></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="selectLoanAndScroll('Business Loan')" class="py-2.5 px-3 rounded-xl border-2 border-brand-charcoal text-brand-charcoal hover:bg-brand-charcoal hover:text-white font-bold text-xs transition">
+                            Fill Form
+                        </button>
+                        <a href="https://wa.me/917078240271?text=Hello%20Grow100%2C%20I%20want%20to%20apply%20for%20a%20Business%20Loan." target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-xs transition flex items-center justify-center space-x-1.5">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Home Loan -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/90 shadow-sm hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-50 border border-brand-yellow flex items-center justify-center text-brand-charcoal text-2xl">
+                                <i class="fa-solid fa-house-chimney"></i>
+                            </div>
+                            <span class="text-xs font-extrabold bg-brand-yellow/40 text-brand-charcoal px-3 py-1 rounded-full">From 8.50% p.a.</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-brand-charcoal mb-2">Home Loan</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Low-interest housing, flat purchase, plot construction, and balance transfer loans with flexible long tenures.
+                        </p>
+                        <div class="bg-slate-50 rounded-2xl p-3.5 mb-6 space-y-1.5 text-xs font-semibold text-slate-700 border border-slate-100">
+                            <div class="flex justify-between"><span>Amount:</span><span class="text-brand-charcoal font-bold">₹5 Lakhs – ₹5 Crore</span></div>
+                            <div class="flex justify-between"><span>Tenure:</span><span class="text-brand-charcoal font-bold">Up to 30 Years</span></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="selectLoanAndScroll('Home Loan')" class="py-2.5 px-3 rounded-xl border-2 border-brand-charcoal text-brand-charcoal hover:bg-brand-charcoal hover:text-white font-bold text-xs transition">
+                            Fill Form
+                        </button>
+                        <a href="https://wa.me/917078240271?text=Hello%20Grow100%2C%20I%20want%20to%20apply%20for%20a%20Home%20Loan." target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-xs transition flex items-center justify-center space-x-1.5">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 4: Loan Against Property (LAP) -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/90 shadow-sm hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-50 border border-brand-yellow flex items-center justify-center text-brand-charcoal text-2xl">
+                                <i class="fa-solid fa-building-columns"></i>
+                            </div>
+                            <span class="text-xs font-extrabold bg-slate-100 text-brand-charcoal px-3 py-1 rounded-full">From 9.25% p.a.</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-brand-charcoal mb-2">Loan Against Property</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Unlock high-value funding against your residential, commercial, or industrial property at affordable rates.
+                        </p>
+                        <div class="bg-slate-50 rounded-2xl p-3.5 mb-6 space-y-1.5 text-xs font-semibold text-slate-700 border border-slate-100">
+                            <div class="flex justify-between"><span>Amount:</span><span class="text-brand-charcoal font-bold">₹10 Lakhs – ₹5 Crore</span></div>
+                            <div class="flex justify-between"><span>Tenure:</span><span class="text-brand-charcoal font-bold">Up to 15 Years</span></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="selectLoanAndScroll('Loan Against Property')" class="py-2.5 px-3 rounded-xl border-2 border-brand-charcoal text-brand-charcoal hover:bg-brand-charcoal hover:text-white font-bold text-xs transition">
+                            Fill Form
+                        </button>
+                        <a href="https://wa.me/917078240271?text=Hello%20Grow100%2C%20I%20want%20to%20apply%20for%20a%20Loan%20Against%20Property%20(LAP)." target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-xs transition flex items-center justify-center space-x-1.5">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 5: Car / Vehicle Loan -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/90 shadow-sm hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-50 border border-brand-yellow flex items-center justify-center text-brand-charcoal text-2xl">
+                                <i class="fa-solid fa-car"></i>
+                            </div>
+                            <span class="text-xs font-extrabold bg-slate-100 text-brand-charcoal px-3 py-1 rounded-full">From 8.85% p.a.</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-brand-charcoal mb-2">Car / Vehicle Loan</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Drive home your new or pre-owned car faster with up to 100% on-road funding and quick same-day approval.
+                        </p>
+                        <div class="bg-slate-50 rounded-2xl p-3.5 mb-6 space-y-1.5 text-xs font-semibold text-slate-700 border border-slate-100">
+                            <div class="flex justify-between"><span>Funding:</span><span class="text-brand-charcoal font-bold">Up to 100% On-Road</span></div>
+                            <div class="flex justify-between"><span>Tenure:</span><span class="text-brand-charcoal font-bold">1 to 7 Years</span></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="selectLoanAndScroll('Car / Vehicle Loan')" class="py-2.5 px-3 rounded-xl border-2 border-brand-charcoal text-brand-charcoal hover:bg-brand-charcoal hover:text-white font-bold text-xs transition">
+                            Fill Form
+                        </button>
+                        <a href="https://wa.me/917078240271?text=Hello%20Grow100%2C%20I%20want%20to%20apply%20for%20a%20Car%20%2F%20Vehicle%20Loan." target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-xs transition flex items-center justify-center space-x-1.5">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 6: Mudra / MSME Loan -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/90 shadow-sm hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-50 border border-brand-yellow flex items-center justify-center text-brand-charcoal text-2xl">
+                                <i class="fa-solid fa-store"></i>
+                            </div>
+                            <span class="text-xs font-extrabold bg-slate-100 text-brand-charcoal px-3 py-1 rounded-full">Govt. Scheme</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-brand-charcoal mb-2">Mudra / MSME Loan</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Government-backed Shishu, Kishore, Tarun & CGTMSE loans for shopkeepers, traders, and growing MSMEs.
+                        </p>
+                        <div class="bg-slate-50 rounded-2xl p-3.5 mb-6 space-y-1.5 text-xs font-semibold text-slate-700 border border-slate-100">
+                            <div class="flex justify-between"><span>Amount:</span><span class="text-brand-charcoal font-bold">₹50,000 – ₹1 Crore</span></div>
+                            <div class="flex justify-between"><span>Collateral:</span><span class="text-brand-charcoal font-bold">Zero Collateral Options</span></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="selectLoanAndScroll('Mudra / MSME Loan')" class="py-2.5 px-3 rounded-xl border-2 border-brand-charcoal text-brand-charcoal hover:bg-brand-charcoal hover:text-white font-bold text-xs transition">
+                            Fill Form
+                        </button>
+                        <a href="https://wa.me/917078240271?text=Hello%20Grow100%2C%20I%20want%20to%20apply%20for%20a%20Mudra%20%2F%20MSME%20Loan." target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-xs transition flex items-center justify-center space-x-1.5">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4) INTERACTIVE EMI & LOAN CALCULATOR SECTION (INR ₹) -->
+    <section id="emi-calculator" class="py-20 lg:py-24 bg-white border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-brand-charcoal bg-brand-yellow px-3.5 py-1.5 rounded-full">Plan Your Repayment</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-charcoal tracking-tight mt-4">
+                    Smart Loan & EMI Calculator
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg mt-3">
+                    Adjust loan amount, interest rate, and tenure in Indian Rupees (₹) to know your exact monthly EMI before applying.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-slate-50 p-6 sm:p-10 rounded-3xl border border-slate-200/90 shadow-soft">
+                
+                <!-- Left Column: Sliders -->
+                <div class="lg:col-span-7 space-y-8">
+                    <!-- Loan Amount Slider -->
+                    <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/70">
+                        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                            <label for="emi-amount" class="text-sm font-bold text-brand-charcoal">Loan Amount (₹)</label>
+                            <span id="emi-amount-display" class="text-base sm:text-lg font-extrabold text-brand-charcoal bg-brand-yellow px-3.5 py-1 rounded-xl">₹5,00,000</span>
+                        </div>
+                        <input type="range" id="emi-amount" min="50000" max="10000000" step="50000" value="500000">
+                        <div class="flex justify-between text-xs text-slate-400 font-semibold mt-2">
+                            <span>₹50,000</span>
+                            <span>₹25 Lakhs</span>
+                            <span>₹50 Lakhs</span>
+                            <span>₹1 Crore</span>
+                        </div>
+                    </div>
+
+                    <!-- Interest Rate Slider -->
+                    <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/70">
+                        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                            <label for="emi-rate" class="text-sm font-bold text-brand-charcoal">Interest Rate (% p.a.)</label>
+                            <span id="emi-rate-display" class="text-base sm:text-lg font-extrabold text-white bg-brand-charcoal px-3.5 py-1 rounded-xl">10.5%</span>
+                        </div>
+                        <input type="range" id="emi-rate" min="8" max="24" step="0.25" value="10.5">
+                        <div class="flex justify-between text-xs text-slate-400 font-semibold mt-2">
+                            <span>8%</span>
+                            <span>12%</span>
+                            <span>18%</span>
+                            <span>24%</span>
+                        </div>
+                    </div>
+
+                    <!-- Loan Tenure Slider -->
+                    <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/70">
+                        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                            <label for="emi-tenure" class="text-sm font-bold text-brand-charcoal">Loan Tenure (Years)</label>
+                            <span id="emi-tenure-display" class="text-base sm:text-lg font-extrabold text-white bg-brand-charcoal px-3.5 py-1 rounded-xl">5 Years</span>
+                        </div>
+                        <input type="range" id="emi-tenure" min="1" max="20" step="1" value="5">
+                        <div class="flex justify-between text-xs text-slate-400 font-semibold mt-2">
+                            <span>1 Year</span>
+                            <span>5 Years</span>
+                            <span>10 Years</span>
+                            <span>20 Years</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Real-Time EMI Breakdown Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-brand-deepDark text-white rounded-3xl p-7 sm:p-8 shadow-2xl border border-slate-800">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-brand-yellow">Estimated Monthly EMI</p>
+                        <div class="mt-2 pb-6 border-b border-slate-800">
+                            <span id="monthly-emi-result" class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">₹10,747</span>
+                            <span class="text-sm text-slate-400 font-medium">/ month</span>
+                        </div>
+
+                        <!-- Visual Breakdown Bar -->
+                        <div class="my-6">
+                            <div class="flex justify-between text-xs font-semibold mb-2">
+                                <span class="flex items-center text-slate-300">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-brand-yellow mr-2"></span> Principal (<span id="principal-pct">78%</span>)
+                                </span>
+                                <span class="flex items-center text-slate-300">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-500 mr-2"></span> Interest (<span id="interest-pct">22%</span>)
+                                </span>
+                            </div>
+                            <div class="w-full h-3.5 bg-slate-700 rounded-full overflow-hidden flex">
+                                <div id="principal-bar" class="bg-brand-yellow h-full transition-all duration-300" style="width: 78%;"></div>
+                                <div id="interest-bar" class="bg-slate-500 h-full transition-all duration-300" style="width: 22%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Totals Breakdown -->
+                        <div class="space-y-3 text-sm bg-white/5 rounded-2xl p-4 border border-white/10 mb-6">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Principal Amount</span>
+                                <span id="summary-principal" class="font-bold text-white">₹5,00,000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Total Interest Payable</span>
+                                <span id="summary-interest" class="font-bold text-amber-300">₹1,44,817</span>
+                            </div>
+                            <div class="flex justify-between pt-2.5 border-t border-slate-700 text-base">
+                                <span class="font-bold text-slate-200">Total Amount Payable</span>
+                                <span id="summary-total" class="font-extrabold text-brand-yellow">₹6,44,817</span>
+                            </div>
+                        </div>
+
+                        <!-- Direct WhatsApp Apply with Calculated Figures -->
+                        <button onclick="applyCalculatedLoanWhatsApp()" class="w-full py-4 px-5 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-extrabold text-sm sm:text-base shadow-whatsapp-glow transition flex items-center justify-center space-x-2">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Apply for This Loan on WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5) SIMPLE 3-STEP LOAN PROCESS & WHY CHOOSE GROW100 -->
+    <section id="why-grow100" class="py-20 lg:py-24 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-brand-charcoal bg-brand-yellow px-3.5 py-1.5 rounded-full">Hassle-Free Disbursal</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-charcoal tracking-tight mt-4">
+                    Get Your Loan Approved in 3 Simple Steps
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg mt-3">
+                    No running around bank branches. Our Dwarka-based financial experts handle everything end-to-end.
+                </p>
+            </div>
+
+            <!-- 3-Step Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm relative">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-charcoal text-brand-yellow font-extrabold text-xl flex items-center justify-center mb-5 shadow-md">
+                        1
+                    </div>
+                    <h3 class="text-xl font-extrabold text-brand-charcoal mb-2.5">Share Basic Details</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Submit your loan requirement via our WhatsApp form or call us at <strong class="text-brand-charcoal">+91 7078240271</strong> in under 60 seconds.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm relative">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-charcoal text-brand-yellow font-extrabold text-xl flex items-center justify-center mb-5 shadow-md">
+                        2
+                    </div>
+                    <h3 class="text-xl font-extrabold text-brand-charcoal mb-2.5">Quick Verification & Best Offer</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        We match your profile across 50+ Banks & NBFCs to negotiate the lowest interest rate and highest sanction limit.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 border-2 border-brand-yellow shadow-soft relative">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-yellow text-brand-charcoal font-extrabold text-xl flex items-center justify-center mb-5 shadow-md">
+                        3
+                    </div>
+                    <h3 class="text-xl font-extrabold text-brand-charcoal mb-2.5">Direct Bank Disbursal</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Complete digital KYC or doorstep document pickup in Delhi NCR, and receive funds directly into your bank account.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Trust Badges Strip -->
+            <div class="bg-brand-charcoal text-white rounded-3xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-yellow/20 text-brand-yellow flex items-center justify-center text-xl flex-shrink-0">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-base">50+ Banking & NBFC Partners</h4>
+                        <p class="text-xs text-slate-300 mt-0.5">HDFC, ICICI, SBI, Axis, Bajaj & more</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-yellow/20 text-brand-yellow flex items-center justify-center text-xl flex-shrink-0">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-base">100% Digital & Paperless</h4>
+                        <p class="text-xs text-slate-300 mt-0.5">Fast KYC & instant eligibility check</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-yellow/20 text-brand-yellow flex items-center justify-center text-xl flex-shrink-0">
+                        <i class="fa-solid fa-handshake-angle"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-base">Doorstep Help in Delhi NCR</h4>
+                        <p class="text-xs text-slate-300 mt-0.5">Dedicated advisor from Dwarka Sector 8</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6) DIRECT-TO-WHATSAPP LOAN APPLICATION / CONTACT FORM SECTION + OFFICE INFO -->
+    <section id="apply-now" class="py-20 lg:py-24 bg-white border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Column: Office Address, Contact Details & Quick Actions -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-brand-charcoal bg-brand-yellow px-3.5 py-1.5 rounded-full">Connect With Us</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-charcoal tracking-tight mt-4">
+                            Apply Now — Direct to WhatsApp
+                        </h2>
+                        <p class="text-slate-600 text-base mt-3 leading-relaxed">
+                            Fill out the quick loan inquiry form and your details will be sent directly to our WhatsApp desk for priority callback & sanction support.
+                        </p>
+                    </div>
+
+                    <!-- Office Contact Details Card -->
+                    <div class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/90 space-y-5">
+                        <!-- Office Address -->
+                        <div class="flex items-start space-x-4">
+                            <div class="w-11 h-11 rounded-2xl bg-brand-yellow text-brand-charcoal flex items-center justify-center flex-shrink-0 text-lg shadow-sm">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Office Address</p>
+                                <p class="text-base font-extrabold text-brand-charcoal mt-0.5">Bagdola, Dwarka Sector 8, New Delhi</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Walk-in consultations welcome</p>
+                            </div>
+                        </div>
+
+                        <!-- Phone / WhatsApp -->
+                        <div class="flex items-start space-x-4">
+                            <div class="w-11 h-11 rounded-2xl bg-brand-charcoal text-brand-yellow flex items-center justify-center flex-shrink-0 text-lg shadow-sm">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Call / WhatsApp Helpline</p>
+                                <a href="tel:+917078240271" class="text-base font-extrabold text-brand-charcoal hover:text-amber-600 transition block mt-0.5">
+                                    +91 7078240271
+                                </a>
+                                <p class="text-xs text-emerald-600 font-semibold mt-0.5">Available for instant WhatsApp chat</p>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="flex items-start space-x-4">
+                            <div class="w-11 h-11 rounded-2xl bg-brand-charcoal text-brand-yellow flex items-center justify-center flex-shrink-0 text-lg shadow-sm">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Email Support</p>
+                                <a href="mailto:grow100@gmail.com" class="text-base font-extrabold text-brand-charcoal hover:text-amber-600 transition block mt-0.5">
+                                    grow100@gmail.com
+                                </a>
+                                <p class="text-xs text-slate-500 mt-0.5">Send documents or loan queries anytime</p>
+                            </div>
+                        </div>
+
+                        <!-- Working Hours -->
+                        <div class="flex items-start space-x-4">
+                            <div class="w-11 h-11 rounded-2xl bg-slate-200 text-brand-charcoal flex items-center justify-center flex-shrink-0 text-lg">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Working Hours</p>
+                                <p class="text-sm font-bold text-brand-charcoal mt-0.5">Mon – Sat: 10:00 AM – 7:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Direct Call & WhatsApp Buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <a href="tel:+917078240271" class="py-3.5 px-5 rounded-2xl bg-brand-charcoal hover:bg-brand-deepDark text-white font-bold text-sm text-center transition flex items-center justify-center space-x-2 shadow-md">
+                            <i class="fa-solid fa-phone text-brand-yellow"></i>
+                            <span>Call +91 7078240271</span>
+                        </a>
+                        <a href="https://wa.me/917078240271?text=Hello%20Grow100%2C%20I%20want%20to%20discuss%20a%20loan%20requirement." target="_blank" rel="noopener noreferrer" class="py-3.5 px-5 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-sm text-center transition flex items-center justify-center space-x-2 shadow-md">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Direct WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Direct-to-WhatsApp Loan Inquiry Form -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl p-6 sm:p-10 border-2 border-slate-200 shadow-soft">
+                        <div class="flex items-center justify-between pb-5 mb-6 border-b border-slate-100">
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-brand-charcoal">Instant Loan Application Form</h3>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-1">Submits your formatted request straight to Grow100 WhatsApp (+91 7078240271)</p>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-brand-whatsapp flex items-center justify-center text-2xl flex-shrink-0">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                        </div>
+
+                        <!-- Confirmation & Fallback Banner (Shown upon submission) -->
+                        <div id="whatsapp-confirmation-banner" class="hidden mb-6 bg-emerald-50 border-2 border-emerald-500/40 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-full bg-brand-whatsapp text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="text-sm font-extrabold text-brand-charcoal">Application Prepared & Opening WhatsApp!</h4>
+                                    <p class="text-xs text-slate-600 mt-1">
+                                        If WhatsApp did not open automatically due to browser popup settings, click the button below to send your application directly:
+                                    </p>
+                                    <a id="fallback-whatsapp-link" href="https://wa.me/917078240271" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 mt-3 px-4 py-2 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-xs shadow-sm transition">
+                                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                                        <span>Open WhatsApp & Send Now</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="loan-whatsapp-form" onsubmit="submitLoanToWhatsApp(event)" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <!-- Full Name -->
+                                <div>
+                                    <label for="applicant-name" class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-2">
+                                        Full Name <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="text" id="applicant-name" required placeholder="e.g. Rahul Sharma" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-300 text-brand-charcoal text-sm font-medium focus:bg-white focus:outline-none focus:border-brand-charcoal focus:ring-2 focus:ring-brand-yellow/50 transition">
+                                </div>
+
+                                <!-- Mobile Number -->
+                                <div>
+                                    <label for="applicant-phone" class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-2">
+                                        Mobile Number <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="tel" id="applicant-phone" required pattern="[0-9+\s\-]{10,15}" placeholder="e.g. 9876543210" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-300 text-brand-charcoal text-sm font-medium focus:bg-white focus:outline-none focus:border-brand-charcoal focus:ring-2 focus:ring-brand-yellow/50 transition">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <!-- Loan Type Dropdown -->
+                                <div>
+                                    <label for="applicant-loan-type" class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-2">
+                                        Loan Type <span class="text-red-500">*</span>
+                                    </label>
+                                    <select id="applicant-loan-type" required class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-300 text-brand-charcoal text-sm font-semibold focus:bg-white focus:outline-none focus:border-brand-charcoal focus:ring-2 focus:ring-brand-yellow/50 transition">
+                                        <option value="Personal Loan">Personal Loan</option>
+                                        <option value="Business Loan">Business Loan</option>
+                                        <option value="Home Loan">Home Loan</option>
+                                        <option value="Loan Against Property">Loan Against Property (LAP)</option>
+                                        <option value="Car / Vehicle Loan">Car / Vehicle Loan</option>
+                                        <option value="Mudra / MSME Loan">Mudra / MSME Loan</option>
+                                    </select>
+                                </div>
+
+                                <!-- Required Loan Amount -->
+                                <div>
+                                    <label for="applicant-amount" class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-2">
+                                        Required Loan Amount (₹) <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="text" id="applicant-amount" required placeholder="e.g. ₹5,00,000" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-300 text-brand-charcoal text-sm font-medium focus:bg-white focus:outline-none focus:border-brand-charcoal focus:ring-2 focus:ring-brand-yellow/50 transition">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <!-- City / Location -->
+                                <div>
+                                    <label for="applicant-city" class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-2">
+                                        City / Location
+                                    </label>
+                                    <input type="text" id="applicant-city" placeholder="Dwarka, New Delhi" value="Dwarka, New Delhi" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-300 text-brand-charcoal text-sm font-medium focus:bg-white focus:outline-none focus:border-brand-charcoal focus:ring-2 focus:ring-brand-yellow/50 transition">
+                                </div>
+
+                                <!-- Employment Type -->
+                                <div>
+                                    <label for="applicant-employment" class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-2">
+                                        Employment / Income Type
+                                    </label>
+                                    <select id="applicant-employment" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-300 text-brand-charcoal text-sm font-semibold focus:bg-white focus:outline-none focus:border-brand-charcoal focus:ring-2 focus:ring-brand-yellow/50 transition">
+                                        <option value="Salaried">Salaried Professional</option>
+                                        <option value="Self-Employed / Business">Self-Employed / Business Owner</option>
+                                        <option value="Self-Employed Professional">Self-Employed Professional (Doctor/CA/etc.)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Optional Notes -->
+                            <div>
+                                <label for="applicant-notes" class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-2">
+                                    Additional Note (Optional)
+                                </label>
+                                <textarea id="applicant-notes" rows="2" placeholder="Any preferred bank, tenure, or specific requirement..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-brand-charcoal text-sm font-medium focus:bg-white focus:outline-none focus:border-brand-charcoal focus:ring-2 focus:ring-brand-yellow/50 transition"></textarea>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-extrabold text-base shadow-whatsapp-glow hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center space-x-2.5">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                                <span>Submit & Send Directly on WhatsApp</span>
+                            </button>
+
+                            <p class="text-[11px] text-center text-slate-400">
+                                <i class="fa-solid fa-lock mr-1"></i> Your details are 100% secure and go directly to Grow100 (+91 7078240271).
+                            </p>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7) PROFESSIONAL FOOTER -->
+    <footer class="bg-brand-deepDark text-slate-300 pt-16 pb-24 sm:pb-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+                
+                <!-- Brand Column with Grow100 SVG Logo -->
+                <div class="lg:col-span-4">
+                    <a href="#" class="inline-flex items-center space-x-3" aria-label="Grow100 Footer Logo">
+                        <svg class="w-11 h-11" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Yellow Circular Ring -->
+                            <path d="M 86 24 A 48 48 0 1 0 105 56" stroke="#FACC15" stroke-width="5.5" stroke-linecap="round"/>
+                            <!-- Four Ascending Steps (High contrast for dark footer) -->
+                            <polygon points="27,82 37,72 37,63 27,63" fill="#9CA3AF"/>
+                            <polygon points="41,72 51,83 51,53 41,53" fill="#9CA3AF"/>
+                            <polygon points="55,81 65,68 65,43 55,43" fill="#D1D5DB"/>
+                            <polygon points="69,63 79,50 79,33 69,33" fill="#F3F4F6"/>
+                            <!-- Climber 1 -->
+                            <circle cx="40" cy="36" r="4.3" fill="#FACC15"/>
+                            <path d="M31 58 C31 53, 35 51, 36 47 C36 43, 41 41, 45 41 L51 37 L53 39 L46 45 L46 51 L52 56 L50 58 L43 53 L39 50 L36 55 L34 60 Z" fill="#E5E7EB"/>
+                            <!-- Climber 2 -->
+                            <circle cx="62" cy="18" r="4.3" fill="#FACC15"/>
+                            <path d="M53 40 C53 35, 57 33, 58 29 C58 25, 63 23, 67 23 L73 19 L75 21 L68 27 L68 33 L74 38 L72 40 L65 35 L61 32 L58 37 L56 42 Z" fill="#E5E7EB"/>
+                            <!-- Upward Yellow Zig-Zag Arrow -->
+                            <path d="M 22 95 L 40 75 L 54 91 L 98 31" stroke="#FACC15" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polygon points="107,19 87,27 102,39" fill="#FACC15"/>
+                        </svg>
+                        <div class="leading-none">
+                            <div class="text-2xl tracking-tight">
+                                <span class="font-extrabold text-white">Grow</span><span class="font-semibold text-brand-yellow">100</span>
+                            </div>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mt-0.5">Financial Services</p>
+                        </div>
+                    </a>
+                    <p class="text-slate-400 text-sm leading-relaxed mt-4">
+                        Your trusted partner for Personal, Business, Home, Property, and MSME loans across Delhi NCR and India. Fast approvals, transparent terms, 100% commitment.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#loan-products" class="hover:text-brand-yellow transition">Loan Products</a></li>
+                        <li><a href="#emi-calculator" class="hover:text-brand-yellow transition">EMI Calculator</a></li>
+                        <li><a href="#why-grow100" class="hover:text-brand-yellow transition">How It Works</a></li>
+                        <li><a href="#apply-now" class="hover:text-brand-yellow transition">Apply Online</a></li>
+                    </ul>
+                </div>
+
+                <!-- Loan Categories -->
+                <div class="lg:col-span-3">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Loan Categories</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#apply-now" onclick="selectLoanAndScroll('Personal Loan')" class="hover:text-brand-yellow transition">Personal Loan</a></li>
+                        <li><a href="#apply-now" onclick="selectLoanAndScroll('Business Loan')" class="hover:text-brand-yellow transition">Business & MSME Loan</a></li>
+                        <li><a href="#apply-now" onclick="selectLoanAndScroll('Home Loan')" class="hover:text-brand-yellow transition">Home Loan</a></li>
+                        <li><a href="#apply-now" onclick="selectLoanAndScroll('Loan Against Property')" class="hover:text-brand-yellow transition">Loan Against Property (LAP)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Full Contact Details -->
+                <div class="lg:col-span-3">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Contact Grow100</h4>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start space-x-2.5">
+                            <i class="fa-solid fa-location-dot text-brand-yellow mt-1"></i>
+                            <span>Bagdola, Dwarka Sector 8, New Delhi</span>
+                        </li>
+                        <li class="flex items-center space-x-2.5">
+                            <i class="fa-solid fa-phone text-brand-yellow"></i>
+                            <a href="tel:+917078240271" class="hover:text-brand-yellow font-semibold transition">+91 7078240271</a>
+                        </li>
+                        <li class="flex items-center space-x-2.5">
+                            <i class="fa-brands fa-whatsapp text-brand-whatsapp text-base"></i>
+                            <a href="https://wa.me/917078240271" target="_blank" rel="noopener noreferrer" class="hover:text-brand-yellow font-semibold transition">WhatsApp: +91 7078240271</a>
+                        </li>
+                        <li class="flex items-center space-x-2.5">
+                            <i class="fa-solid fa-envelope text-brand-yellow"></i>
+                            <a href="mailto:grow100@gmail.com" class="hover:text-brand-yellow transition">grow100@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Disclaimer & Copyright -->
+            <div class="pt-8 space-y-4 text-xs text-slate-500">
+                <p class="leading-relaxed">
+                    <strong class="text-slate-400">Disclaimer:</strong> Grow100 acts as a financial loan advisory and facilitation platform partnering with RBI-registered Banks and NBFCs. Final loan approval, interest rates, processing fees, and disbursal timelines are subject to lender credit policies, CIBIL score, and document verification.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
+                    <p>&copy; <span id="current-year"></span> Grow100 Financial Services. All rights reserved.</p>
+                    <p class="text-slate-400">Bagdola, Dwarka Sector 8, New Delhi</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        const WHATSAPP_NUMBER = "917078240271";
+
+        // Set dynamic year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 1. Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. Toast Notification Helper
+        let toastTimeout;
+        function showToast(title, message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+            }, 3500);
+        }
+
+        // 3. Hero Quick Loan Selector -> Direct WhatsApp
+        function quickHeroWhatsApp() {
+            const selectedLoan = document.getElementById('hero-quick-loan').value;
+            const msg = `Hello Grow100,\nI want to check eligibility for a *${selectedLoan}*.\nPlease share the required documents and interest rates.`;
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // 4. Pre-fill Loan Type in Form & Smooth Scroll
+        function selectLoanAndScroll(loanType) {
+            const loanSelect = document.getElementById('applicant-loan-type');
+            if (loanSelect) {
+                loanSelect.value = loanType;
+            }
+            const applySection = document.getElementById('apply-now');
+            if (applySection) {
+                applySection.scrollIntoView({ behavior: 'smooth' });
+                showToast('Loan Selected', `${loanType} selected in the application form below.`);
+            }
+        }
+
+        // 5. Indian Rupee (INR) Formatter
+        function formatINR(num) {
+            return '₹' + Math.round(num).toLocaleString('en-IN');
+        }
+
+        // 6. Real-Time EMI Calculator Logic
+        const emiAmountSlider = document.getElementById('emi-amount');
+        const emiRateSlider = document.getElementById('emi-rate');
+        const emiTenureSlider = document.getElementById('emi-tenure');
+
+        function calculateEMI() {
+            const principal = parseFloat(emiAmountSlider.value);
+            const annualRate = parseFloat(emiRateSlider.value);
+            const years = parseInt(emiTenureSlider.value, 10);
+
+            // Update slider labels
+            document.getElementById('emi-amount-display').textContent = formatINR(principal);
+            document.getElementById('emi-rate-display').textContent = `${annualRate}%`;
+            document.getElementById('emi-tenure-display').textContent = `${years} ${years === 1 ? 'Year' : 'Years'}`;
+
+            // Standard Reducing Balance EMI Formula: P * r * (1+r)^n / ((1+r)^n - 1)
+            const monthlyRate = annualRate / 12 / 100;
+            const months = years * 12;
+
+            let emi = 0;
+            if (monthlyRate === 0) {
+                emi = principal / months;
+            } else {
+                const factor = Math.pow(1 + monthlyRate, months);
+                emi = (principal * monthlyRate * factor) / (factor - 1);
+            }
+
+            const totalPayable = emi * months;
+            const totalInterest = totalPayable - principal;
+
+            const principalPct = Math.round((principal / totalPayable) * 100);
+            const interestPct = 100 - principalPct;
+
+            // Update DOM outputs
+            document.getElementById('monthly-emi-result').textContent = formatINR(emi);
+            document.getElementById('summary-principal').textContent = formatINR(principal);
+            document.getElementById('summary-interest').textContent = formatINR(totalInterest);
+            document.getElementById('summary-total').textContent = formatINR(totalPayable);
+
+            document.getElementById('principal-pct').textContent = `${principalPct}%`;
+            document.getElementById('interest-pct').textContent = `${interestPct}%`;
+            document.getElementById('principal-bar').style.width = `${principalPct}%`;
+            document.getElementById('interest-bar').style.width = `${interestPct}%`;
+        }
+
+        emiAmountSlider.addEventListener('input', calculateEMI);
+        emiRateSlider.addEventListener('input', calculateEMI);
+        emiTenureSlider.addEventListener('input', calculateEMI);
+        calculateEMI(); // Run initial calculation
+
+        // 7. Apply for Calculated Loan via WhatsApp
+        function applyCalculatedLoanWhatsApp() {
+            const amount = document.getElementById('emi-amount-display').textContent;
+            const rate = document.getElementById('emi-rate-display').textContent;
+            const tenure = document.getElementById('emi-tenure-display').textContent;
+            const emi = document.getElementById('monthly-emi-result').textContent;
+
+            const msg = `Hello Grow100,\nI calculated a loan on your website and would like to apply:\n\n• *Loan Amount:* ${amount}\n• *Tenure:* ${tenure}\n• *Est. Interest Rate:* ${rate} p.a.\n• *Est. Monthly EMI:* ${emi}/month\n\nPlease contact me for further process.`;
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // 8. Direct-to-WhatsApp Loan Application Form Submission
+        function submitLoanToWhatsApp(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('applicant-name').value.trim();
+            const phone = document.getElementById('applicant-phone').value.trim();
+            const loanType = document.getElementById('applicant-loan-type').value;
+            const amount = document.getElementById('applicant-amount').value.trim();
+            const city = document.getElementById('applicant-city').value.trim() || 'Not specified';
+            const employment = document.getElementById('applicant-employment').value;
+            const notes = document.getElementById('applicant-notes').value.trim();
+
+            if (!name || !phone || !amount) {
+                showToast('Missing Information', 'Please enter your Name, Mobile Number, and Loan Amount.');
+                return;
+            }
+
+            // Construct structured WhatsApp message
+            let messageLines = [
+                `*New Loan Inquiry — Grow100 Website*`,
+                `----------------------------------`,
+                `• *Name:* ${name}`,
+                `• *Mobile:* ${phone}`,
+                `• *Loan Type:* ${loanType}`,
+                `• *Required Amount:* ${amount}`,
+                `• *City / Location:* ${city}`,
+                `• *Profile:* ${employment}`
+            ];
+
+            if (notes) {
+                messageLines.push(`• *Note:* ${notes}`);
+            }
+
+            messageLines.push(`----------------------------------`);
+            messageLines.push(`Please connect with me regarding this loan.`);
+
+            const finalMessage = messageLines.join('\n');
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(finalMessage)}`;
+
+            // Update fallback link & show confirmation banner
+            const banner = document.getElementById('whatsapp-confirmation-banner');
+            const fallbackLink = document.getElementById('fallback-whatsapp-link');
+            fallbackLink.href = whatsappUrl;
+            banner.classList.remove('hidden');
+
+            showToast('Redirecting to WhatsApp', 'Sending your loan details to +91 7078240271...');
+
+            // Open WhatsApp in new tab
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+    </script>
+</body>
+</html>
