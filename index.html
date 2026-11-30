@@ -21,7 +21,7 @@
             "name": "Grow100 Financial Services",
             "description": "Loan advisory and facilitation for personal, business, home, property and MSME loan enquiries.",
             "telephone": "+91-7078240271",
-            "email": "grow100@gmail.com",
+            "email": "CEO.sharpedge@gmail.com",
             "address": {
                 "@type": "PostalAddress",
                 "streetAddress": "Bagdola, Dwarka Sector 8",
@@ -127,6 +127,10 @@
 </head>
 <body class="bg-slate-50 text-brand-charcoal font-sans antialiased selection:bg-brand-yellow selection:text-brand-charcoal overflow-x-hidden">
 
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-brand-charcoal focus:shadow-xl">
+        Skip to main content
+    </a>
+
     <!-- Custom Toast Notification (No alert() used) -->
     <div id="toast-notification" class="fixed top-24 right-4 sm:right-6 z-50 transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none">
         <div class="bg-brand-deepDark text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center space-x-3 max-w-sm">
@@ -171,9 +175,9 @@
                     <i class="fa-solid fa-location-dot text-brand-yellow mr-1.5"></i>
                     Bagdola, Dwarka Sector 8, New Delhi
                 </span>
-                <a href="mailto:grow100@gmail.com" class="hover:text-brand-yellow transition flex items-center">
+                <a href="mailto:CEO.sharpedge@gmail.com" class="hover:text-brand-yellow transition flex items-center">
                     <i class="fa-solid fa-envelope text-brand-yellow mr-1.5"></i>
-                    grow100@gmail.com
+                    CEO.sharpedge@gmail.com
                 </a>
             </div>
             <div class="flex items-center space-x-4">
@@ -222,10 +226,12 @@
                 </a>
 
                 <!-- Desktop Navigation Links -->
-                <nav class="hidden lg:flex items-center space-x-7">
+                <nav class="hidden lg:flex items-center space-x-5" aria-label="Main navigation">
                     <a href="#loan-products" class="text-sm font-semibold text-slate-600 hover:text-brand-charcoal transition">Loan Products</a>
                     <a href="#emi-calculator" class="text-sm font-semibold text-slate-600 hover:text-brand-charcoal transition">EMI Calculator</a>
                     <a href="#why-grow100" class="text-sm font-semibold text-slate-600 hover:text-brand-charcoal transition">Why Grow100</a>
+                    <a href="#loan-guide" class="text-sm font-semibold text-slate-600 hover:text-brand-charcoal transition">Eligibility</a>
+                    <a href="#loan-faq" class="text-sm font-semibold text-slate-600 hover:text-brand-charcoal transition">FAQs</a>
                     <a href="#apply-now" class="text-sm font-semibold text-slate-600 hover:text-brand-charcoal transition">Apply Now</a>
                 </nav>
 
@@ -242,7 +248,7 @@
                 </div>
 
                 <!-- Mobile Hamburger Button -->
-                <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-brand-charcoal hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu">
+                <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-brand-charcoal hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu" aria-controls="mobile-menu" aria-expanded="false">
                     <i class="fa-solid fa-bars text-xl"></i>
                 </button>
             </div>
@@ -253,6 +259,8 @@
             <a href="#loan-products" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-charcoal hover:bg-slate-50">Loan Products</a>
             <a href="#emi-calculator" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-charcoal hover:bg-slate-50">EMI Calculator</a>
             <a href="#why-grow100" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-charcoal hover:bg-slate-50">Why Grow100</a>
+            <a href="#loan-guide" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-charcoal hover:bg-slate-50">Eligibility &amp; Documents</a>
+            <a href="#loan-faq" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-charcoal hover:bg-slate-50">FAQs</a>
             <a href="#apply-now" class="block px-4 py-3 rounded-xl text-base font-semibold text-brand-charcoal hover:bg-slate-50">Apply Now</a>
             <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-3">
                 <a href="tel:+917078240271" class="text-center py-3 rounded-xl border-2 border-brand-charcoal text-brand-charcoal font-bold text-sm">
@@ -265,6 +273,7 @@
         </div>
     </header>
 
+    <main id="main-content">
     <!-- 2) HERO SECTION -->
     <section class="relative overflow-hidden bg-white pt-10 pb-16 lg:pt-16 lg:pb-24">
         <!-- Decorative Warm Yellow & Slate Accents -->
@@ -289,7 +298,7 @@
                     </h1>
 
                     <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
-                        Get quick loan approvals from 50+ leading Banks & NBFCs in Delhi NCR. Minimal documentation, lowest interest rates starting at <strong class="text-brand-charcoal">8.50% p.a.</strong>, and personalized doorstep guidance from <strong class="text-brand-charcoal">Grow100</strong>.
+                        Explore loan options from banks and NBFCs across Delhi NCR. Grow100 can help you understand available options and the next steps. Rates, approvals and documentation depend on the lender and your application.
                     </p>
 
                     <!-- Primary Action Buttons -->
@@ -410,7 +419,7 @@
                     Our Loan Products & Services
                 </h2>
                 <p class="text-slate-600 text-base sm:text-lg mt-3">
-                    Whether you are expanding your business, buying your dream home, or handling urgent personal expenses, Grow100 gets you the best offer.
+                    Whether you are planning a business expense, a home purchase or a personal need, explore loan options and compare lender requirements before applying.
                 </p>
             </div>
 
@@ -591,6 +600,9 @@
                 </div>
 
             </div>
+            <p class="text-xs text-slate-500 text-center mt-6">
+                Rates, loan amounts and tenures shown are indicative examples only. Offers and eligibility depend on the lender’s assessment.
+            </p>
         </div>
     </section>
 
@@ -791,7 +803,139 @@
         </div>
     </section>
 
-    <!-- 6) DIRECT-TO-WHATSAPP LOAN APPLICATION / CONTACT FORM SECTION + OFFICE INFO -->
+    <!-- 6) LOAN READINESS GUIDE -->
+    <section id="loan-guide" aria-labelledby="loan-guide-title" class="py-14 sm:py-16 lg:py-24 bg-white border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-brand-charcoal bg-brand-yellow px-3.5 py-1.5 rounded-full">Prepare with confidence</span>
+                <h2 id="loan-guide-title" class="text-3xl sm:text-4xl font-extrabold text-brand-charcoal tracking-tight mt-4">
+                    Loan Eligibility &amp; Documents: A Practical Checklist
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg mt-3">
+                    Requirements differ by lender and loan type. Use this general checklist to prepare for a conversation with a bank or NBFC.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                <article class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/90">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-yellow text-brand-charcoal flex items-center justify-center text-xl mb-5" aria-hidden="true">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-brand-charcoal mb-3">What lenders may consider</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-600 leading-relaxed list-disc pl-5 marker:text-amber-500">
+                        <li>Income, employment or business stability</li>
+                        <li>Existing EMIs and repayment capacity</li>
+                        <li>Credit history and lender-specific criteria</li>
+                        <li>Loan purpose, amount and chosen tenure</li>
+                    </ul>
+                </article>
+
+                <article class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/90">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-charcoal text-brand-yellow flex items-center justify-center text-xl mb-5" aria-hidden="true">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-brand-charcoal mb-3">Documents often requested</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-600 leading-relaxed list-disc pl-5 marker:text-amber-500">
+                        <li>PAN and identity/address proof</li>
+                        <li>Recent bank statements</li>
+                        <li>Salary slips or income proof</li>
+                        <li>For business or secured loans: business, property or asset documents as applicable</li>
+                    </ul>
+                </article>
+
+                <article class="bg-brand-deepDark rounded-3xl p-6 sm:p-7 text-white shadow-soft">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-yellow text-brand-charcoal flex items-center justify-center text-xl mb-5" aria-hidden="true">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold mb-3">Keep your information safe</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-5">
+                        Start with your loan type, approximate amount and city. Confirm the lender and its official document-submission process before sharing sensitive financial or identity documents.
+                    </p>
+                    <a href="#apply-now" class="inline-flex items-center gap-2 text-sm font-bold text-brand-yellow hover:text-white transition">
+                        Ask Grow100 a question <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                    </a>
+                </article>
+            </div>
+            <p class="text-xs text-slate-500 text-center mt-6">
+                This checklist is for general guidance only; the lender will confirm the documents and eligibility criteria for your application.
+            </p>
+        </div>
+    </section>
+
+    <!-- 7) FREQUENTLY ASKED QUESTIONS -->
+    <section id="loan-faq" aria-labelledby="loan-faq-title" class="py-14 sm:py-16 lg:py-24 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-12">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-brand-charcoal bg-brand-yellow px-3.5 py-1.5 rounded-full">Clear answers before you apply</span>
+                <h2 id="loan-faq-title" class="text-3xl sm:text-4xl font-extrabold text-brand-charcoal tracking-tight mt-4">
+                    Frequently Asked Questions About Loans
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg mt-3">
+                    Understand the process, compare your options and know what to expect.
+                </p>
+            </div>
+
+            <div class="space-y-3">
+                <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm open:border-amber-300">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 sm:p-6 font-bold text-brand-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500">
+                        Is Grow100 a bank or lender?
+                        <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-amber-50 text-brand-charcoal transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                    </summary>
+                    <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm leading-relaxed text-slate-600">
+                        Grow100 provides loan advisory and facilitation. The bank or NBFC reviews your application, makes the final credit decision and, if approved, disburses the loan.
+                    </p>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm open:border-amber-300">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 sm:p-6 font-bold text-brand-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500">
+                        What affects loan eligibility and approval?
+                        <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-amber-50 text-brand-charcoal transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                    </summary>
+                    <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm leading-relaxed text-slate-600">
+                        Criteria vary by lender and product. Lenders may review income, work or business history, existing repayments, credit profile, requested amount and supporting documents. Applying does not guarantee approval.
+                    </p>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm open:border-amber-300">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 sm:p-6 font-bold text-brand-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500">
+                        Are the interest rates and EMI shown guaranteed?
+                        <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-amber-50 text-brand-charcoal transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                    </summary>
+                    <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm leading-relaxed text-slate-600">
+                        No. Rates shown on this page and the EMI calculator are indicative examples. Your final rate, fees, tenure and repayment schedule are set by the lender after reviewing your application.
+                    </p>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm open:border-amber-300">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 sm:p-6 font-bold text-brand-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500">
+                        Can I enquire online without visiting an office?
+                        <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-amber-50 text-brand-charcoal transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                    </summary>
+                    <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm leading-relaxed text-slate-600">
+                        Yes. You can use the enquiry form to open WhatsApp with your loan enquiry, or call Grow100. Share only the details needed for an initial enquiry; confirm a lender’s official channel before sending documents.
+                    </p>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm open:border-amber-300">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 sm:p-6 font-bold text-brand-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500">
+                        What does the EMI calculator include?
+                        <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-amber-50 text-brand-charcoal transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                    </summary>
+                    <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm leading-relaxed text-slate-600">
+                        It estimates monthly instalments using the amount, annual interest rate and tenure you select. It does not include lender-specific fees, insurance, rate changes or other charges. Check the lender’s repayment schedule before accepting an offer.
+                    </p>
+                </details>
+            </div>
+
+            <div class="mt-8 text-center">
+                <a href="#apply-now" class="inline-flex items-center justify-center rounded-xl bg-brand-charcoal px-6 py-3.5 font-bold text-white hover:bg-brand-deepDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 transition">
+                    Still have a question? Contact us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8) DIRECT-TO-WHATSAPP LOAN APPLICATION / CONTACT FORM SECTION + OFFICE INFO -->
     <section id="apply-now" class="py-14 sm:py-16 lg:py-24 bg-white border-t border-slate-200/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
@@ -843,8 +987,8 @@
                             </div>
                             <div>
                                 <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Email Support</p>
-                                <a href="mailto:grow100@gmail.com" class="text-base font-extrabold text-brand-charcoal hover:text-amber-600 transition block mt-0.5">
-                                    grow100@gmail.com
+                                <a href="mailto:CEO.sharpedge@gmail.com" class="text-base font-extrabold text-brand-charcoal hover:text-amber-600 transition block mt-0.5">
+                                    CEO.sharpedge@gmail.com
                                 </a>
                                 <p class="text-xs text-slate-500 mt-0.5">Send documents or loan queries anytime</p>
                             </div>
@@ -997,8 +1141,9 @@
             </div>
         </div>
     </section>
+    </main>
 
-    <!-- 7) PROFESSIONAL FOOTER -->
+    <!-- 9) PROFESSIONAL FOOTER -->
     <footer class="bg-brand-deepDark text-slate-300 pt-12 sm:pt-16 pb-28 sm:pb-12 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 pb-10 sm:pb-12 border-b border-slate-800">
@@ -1043,6 +1188,8 @@
                         <li><a href="#loan-products" class="hover:text-brand-yellow transition">Loan Products</a></li>
                         <li><a href="#emi-calculator" class="hover:text-brand-yellow transition">EMI Calculator</a></li>
                         <li><a href="#why-grow100" class="hover:text-brand-yellow transition">How It Works</a></li>
+                        <li><a href="#loan-guide" class="hover:text-brand-yellow transition">Eligibility &amp; Documents</a></li>
+                        <li><a href="#loan-faq" class="hover:text-brand-yellow transition">Loan FAQs</a></li>
                         <li><a href="#apply-now" class="hover:text-brand-yellow transition">Apply Online</a></li>
                     </ul>
                 </div>
@@ -1076,7 +1223,7 @@
                         </li>
                         <li class="flex items-center space-x-2.5">
                             <i class="fa-solid fa-envelope text-brand-yellow"></i>
-                            <a href="mailto:grow100@gmail.com" class="hover:text-brand-yellow transition">grow100@gmail.com</a>
+                            <a href="mailto:CEO.sharpedge@gmail.com" class="hover:text-brand-yellow transition">CEO.sharpedge@gmail.com</a>
                         </li>
                     </ul>
                 </div>
@@ -1108,10 +1255,15 @@
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+            const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+            mobileMenu.classList.toggle('hidden', isExpanded);
         });
         mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
         });
 
         // 2. Toast Notification Helper
