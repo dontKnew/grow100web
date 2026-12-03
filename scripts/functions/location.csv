@@ -1,0 +1,102 @@
+name,code,url,type,country_code,state_code
+India,IN,india,country,,
+Andaman and Nicobar Islands,AN,andaman-and-nicobar-islands,state,IN,
+Andhra Pradesh,AP,andhra-pradesh,state,IN,
+Arunachal Pradesh,AR,arunachal-pradesh,state,IN,
+Assam,AS,assam,state,IN,
+Bihar,BR,bihar,state,IN,
+Chandigarh,CH,chandigarh,state,IN,
+Chhattisgarh,CG,chhattisgarh,state,IN,
+Dadra and Nagar Haveli and Daman and Diu,DH,dadra-and-nagar-haveli-and-daman-and-diu,state,IN,
+Delhi,DL,delhi,state,IN,
+Goa,GA,goa,state,IN,
+Gujarat,GJ,gujarat,state,IN,
+Haryana,HR,haryana,state,IN,
+Himachal Pradesh,HP,himachal-pradesh,state,IN,
+Jammu and Kashmir,JK,jammu-and-kashmir,state,IN,
+Jharkhand,JH,jharkhand,state,IN,
+Karnataka,KA,karnataka,state,IN,
+Kerala,KL,kerala,state,IN,
+Ladakh,LA,ladakh,state,IN,
+Lakshadweep,LD,lakshadweep,state,IN,
+Madhya Pradesh,MP,madhya-pradesh,state,IN,
+Maharashtra,MH,maharashtra,state,IN,
+Manipur,MN,manipur,state,IN,
+Meghalaya,ML,meghalaya,state,IN,
+Mizoram,MZ,mizoram,state,IN,
+Nagaland,NL,nagaland,state,IN,
+Odisha,OD,odisha,state,IN,
+Puducherry,PY,puducherry,state,IN,
+Punjab,PB,punjab,state,IN,
+Rajasthan,RJ,rajasthan,state,IN,
+Sikkim,SK,sikkim,state,IN,
+Tamil Nadu,TN,tamil-nadu,state,IN,
+Telangana,TS,telangana,state,IN,
+Tripura,TR,tripura,state,IN,
+Uttar Pradesh,UP,uttar-pradesh,state,IN,
+Uttarakhand,UK,uttarakhand,state,IN,
+West Bengal,WB,west-bengal,state,IN,
+Port Blair,PBL,port-blair,city,IN,AN
+Visakhapatnam,VSK,visakhapatnam,city,IN,AP
+Vijayawada,VJA,vijayawada,city,IN,AP
+Itanagar,ITA,itanagar,city,IN,AR
+Guwahati,GH,guwahati,city,IN,AS
+Dibrugarh,DBR,dibrugarh,city,IN,AS
+Patna,PAT,patna,city,IN,BR
+Gaya,GAY,gaya,city,IN,BR
+Chandigarh City,CHD,chandigarh-city,city,IN,CH
+Raipur,RPR,raipur,city,IN,CG
+Bilaspur,BIL,bilaspur,city,IN,CG
+Daman,DNM,daman,city,IN,DH
+New Delhi,ND,new-delhi,city,IN,DL
+Delhi,DEL,delhi-city,city,IN,DL
+Panaji,PNJ,panaji,city,IN,GA
+Ahmedabad,AMD,ahmedabad,city,IN,GJ
+Surat,SUR,surat,city,IN,GJ
+Vadodara,VAD,vadodara,city,IN,GJ
+Gurugram,GGM,gurugram,city,IN,HR
+Faridabad,FBD,faridabad,city,IN,HR
+Shimla,SHI,shimla,city,IN,HP
+Dharamshala,DHR,dharamshala,city,IN,HP
+Srinagar,SXR,srinagar,city,IN,JK
+Jammu,JMU,jammu,city,IN,JK
+Ranchi,RAN,ranchi,city,IN,JH
+Jamshedpur,JSR,jamshedpur,city,IN,JH
+Bengaluru,BLR,bengaluru,city,IN,KA
+Mysuru,MYS,mysuru,city,IN,KA
+Mangaluru,MLR,mangaluru,city,IN,KA
+Kochi,KOC,kochi,city,IN,KL
+Thiruvananthapuram,TRV,thiruvananthapuram,city,IN,KL
+Kozhikode,KKD,kozhikode,city,IN,KL
+Leh,LEH,leh,city,IN,LA
+Kavaratti,KVT,kavaratti,city,IN,LD
+Indore,IDR,indore,city,IN,MP
+Bhopal,BHO,bhopal,city,IN,MP
+Mumbai,BOM,mumbai,city,IN,MH
+Pune,PUN,pune,city,IN,MH
+Nagpur,NAG,nagpur,city,IN,MH
+Imphal,IMP,imphal,city,IN,MN
+Shillong,SHL,shillong,city,IN,ML
+Aizawl,AIZ,aizawl,city,IN,MZ
+Kohima,KOH,kohima,city,IN,NL
+Bhubaneswar,BBI,bhubaneswar,city,IN,OD
+Cuttack,CUT,cuttack,city,IN,OD
+Amritsar,ASR,amritsar,city,IN,PB
+Ludhiana,LDH,ludhiana,city,IN,PB
+Jaipur,JAI,jaipur,city,IN,RJ
+Jodhpur,JDH,jodhpur,city,IN,RJ
+Udaipur,UDR,udaipur,city,IN,RJ
+Gangtok,GTK,gangtok,city,IN,SK
+Chennai,MAA,chennai,city,IN,TN
+Coimbatore,CBE,coimbatore,city,IN,TN
+Hyderabad,HYD,hyderabad,city,IN,TS
+Warangal,WGL,warangal,city,IN,TS
+Agartala,AGR,agartala,city,IN,TR
+Lucknow,LKO,lucknow,city,IN,UP
+Kanpur,KNP,kanpur,city,IN,UP
+Varanasi,VNS,varanasi,city,IN,UP
+Dehradun,DED,dehradun,city,IN,UK
+Haridwar,HWR,haridwar,city,IN,UK
+Kolkata,CCU,kolkata,city,IN,WB
+Siliguri,SLG,siliguri,city,IN,WB
+
